@@ -1,0 +1,70 @@
+
+package ie.setu
+
+import doctorqualification.models Doctor
+import .doctorqualification.models Qualification
+import com.example.doctorqualification.repositoriesDoctorRepository
+import com.example.doctorqualification.repositories QualificationRepository
+import com.example.doctorqualification.services QualificationService
+import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
+
+class QualificationServiceTest {
+
+    private lateinit var doctorRepository: DoctorRepository
+    private lateinit var qualificationRepository: QualificationRepository
+    private lateinit var qualificationService: QualificationService
+
+    @BeforeEach
+    fun setUp() {
+        doctorRepository = DoctorRepository()
+        qualificationRepository = QualificationRepository()
+
+        qualificationService = QualificationService(
+            qualificationRepository,
+            doctorRepository
+        )
+
+        doctorRepository.add(
+            Doctor(
+                id = 1,
+                name = "John Smith",
+                speciality = "Cardiology",
+                email = "john@example.com"
+            )
+        )
+    }
+
+    @Test
+    fun `should add qualification successfully`() {
+        val qualification = Qualification(
+            id = 1,
+            level = "Masters",
+            specialism = "Cardiology",
+            cost = 2500.0,
+            doctorId = 1
+        )
+
+        val result = qualificationService.addQualification(qualification)
+
+        assertTrue(result)
+        assertEquals(1, qualificationService.getAllQualifications().size)
+    }
+
+    @Test
+    fun `should not add qualification for invalid doctor`() {
+        val qualification = Qualification(
+            id = 1,
+            level = "Masters",
+            specialism = "Cardiology",
+            cost = 2500.0,
+            doctorId = 99
+        )
+
+        val result = qualificationService.addQualification(qualification)
+
+        assertFalse(result)
+        assertEquals(0, qualificationService.getAllQualifications().size)
+    }
+}

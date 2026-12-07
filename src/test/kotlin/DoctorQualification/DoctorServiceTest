@@ -1,0 +1,57 @@
+package ie.setu
+
+import doctorqualification.model Doctor
+import doctorqualification.repositories DoctorRepository
+import repositories.QualificationRepository
+import service.DoctorService
+import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
+
+class DoctorServiceTest {
+
+    private lateinit var doctorRepository: DoctorRepository
+    private lateinit var qualificationRepository: QualificationRepository
+    private lateinit var doctorService: DoctorService
+
+    @BeforeEach
+    fun setUp() {
+        doctorRepository = DoctorRepository()
+        qualificationRepository = QualificationRepository()
+        doctorService = DoctorService(
+            doctorRepository,
+            qualificationRepository
+        )
+    }
+
+    @Test
+    fun `should add a doctor successfully`() {
+        val doctor = Doctor(
+            id = 1,
+            name = "John Smith",
+            speciality = "Cardiology",
+            email = "john@example.com"
+        )
+
+        val result = doctorService.addDoctor(doctor)
+
+        assertTrue(result)
+        assertEquals(1, doctorService.getAllDoctors().size)
+    }
+
+    @Test
+    fun `should not add a doctor with duplicate ID`() {
+        val doctor = Doctor(
+            id = 1,
+            name = "John Smith",
+            speciality = "Cardiology",
+            email = "john@example.com"
+        )
+
+        doctorService.addDoctor(doctor)
+        val result = doctorService.addDoctor(doctor)
+
+        assertFalse(result)
+        assertEquals(1, doctorService.getAllDoctors().size)
+    }
+}
