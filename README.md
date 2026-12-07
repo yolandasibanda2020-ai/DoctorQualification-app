@@ -81,6 +81,8 @@ gradlew.bat test
 
 GitHub Actions is configured to run Gradle tests automatically when code is pushed to the master branch or a pull request targets master.
 
+This project was developed using a feature branch and GitHub pull request workflow.
+
 ## Author
 
 Doctor and  Qualification  System – Kotlin Software Development Tools Project.
